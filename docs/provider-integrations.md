@@ -46,3 +46,23 @@ CLIは非対話モード・構造化出力を優先します。シェル文字�
 4. 各経路で同じ作品を実行し、設定遵守、自然さ、記憶、ユーザー役保護、イベント、速度・費用を比較します。
 
 接続成功、ストリーム、取消、障害、使用量、画像、構造化出力、権限隔離を能力別に試験します。未対応機能はUIで明示します。実際のAPI/CLI呼出、契約確認、文書CIは未実施です。
+
+
+## ロールプレイ特化モデルの接続候補
+
+| Provider | 接続・用途 | 参照 |
+|---|---|---|
+| OpenRouter | OpenAI互換、ロールプレイモデルのカタログ | https://openrouter.ai/collections/roleplay |
+| Featherless AI | OpenAI互換、オープンウェイトの創作系モデル | https://docs.sillytavern.app/usage/api-connections/ |
+| ArliAI | RpR等、OpenRouter経由を先行検証 | https://openrouter.ai/arliai |
+| Infermatic | 創作系クラウド推論候補、現行API未確認 | https://infermatic.ai/ |
+| Hugging Face | モデル配布・Inference Providers候補、個別配信未確認 | https://huggingface.co/ |
+| KoboldCpp | ローカルGGUF、OpenAI互換・Kobold API | https://github.com/LostRuins/koboldcpp |
+| TabbyAPI | ローカルExLlama、OpenAI互換 | https://github.com/theroyallab/tabbyAPI |
+| text-generation-webui | ローカル推論候補、現行API未確認 | https://github.com/oobabooga/text-generation-webui |
+
+モデル評価候補: Stheno 8B、Celeste 12B、MythoMax 13B、Magnum Diamond 24B、Euryale 70B、Magnum 70B、ArliAI RpR 32B。現行配信、ライセンス、モデル版、量子化、チャットテンプレートは個別確認します。特定Providerでの配信を保証しません。
+
+モデルカタログは動的取得（対応する場合は /models）と手動ID入力を併用します。Providerとモデルの識別子を分離し、モデル版・量子化・テンプレート・生成設定を記録します。Chat CompletionとText Completionを区別し、後者はランタイムが適切なテンプレートを適用します。二重適用を防ぎ、stop、sampler、コンテキスト上限を能力別に扱います。GGUF等の取得は明示承認、容量・ハッシュ・ライセンス確認を行います。
+
+日本語の一人称・敬語・語尾、複数人物の区別、関係進行、ユーザー役保護、長期記憶、自然な描写を評価します。汎用モデル単独、特化モデル単独、汎用分析・特化生成・Guardianの混合構成を比較します。クラウドとローカルの切替時も作品・状態はランタイムに保持し、同一モデルでも量子化等による品質差を許容します。API接続と日本語品質は未検証です。
