@@ -8,6 +8,10 @@
 >
 > このREADMEは初期案です。実装を進めながら細部の仕様・技術選定は変更します。
 
+## 設計書
+
+[設計書目次](docs/README.md)を参照してください。GPT向け作品定義の直接取り込みと作品単位の実行基盤は[Character Package機能設計](docs/character-package.md)で提案しています。
+
 ## Goals
 
 - キャラクター設定を長期会話でも維持する
